@@ -1,4 +1,4 @@
-package college_java.sorting;
+package leetcode_problems;
 
 public class maximuinSum {
     public static void main(String[] args) {

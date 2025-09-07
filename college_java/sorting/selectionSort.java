@@ -2,31 +2,35 @@ package college_java.sorting;
 
 public class selectionSort {
 
-    public static void main(String[] args) {
-        int[] arr={4,-1,5,3,2,1};
-        selectionSort sorter = new selectionSort();
-        sorter.sort(arr);
+   public static void main(String[] args) {
+        int[] arr={3,2,4,5,6,7};
+        selectionSort(arr);
         for (int i = 0; i < arr.length; i++) {
-            System.out.print(arr[i] + " ");
+            System.out.print(arr[i]+" ");
         }
-    }
 
-    public void sort(int[] arr){
-        for(int i=0;i<arr.length;i++){
-            int idx=min_idx(arr, i);
-            int temp=arr[idx];
-            arr[idx]=arr[i];
-            arr[i]=temp;
-        }
-    }
+   }
 
-    public static int min_idx(int[] arr, int idx){
-        int mini=idx;
-        for(int i=idx+1;i<arr.length;i++){
-            if(arr[i] < arr[mini]){
-                mini=i;
+   public static void selectionSort(int[] arr){
+        for (int i = 0; i < arr.length-1; i++) {
+            int minidx=i;
+            for(int j=i+1;j<arr.length;j++){
+                if(arr[j]<arr[minidx]){
+                    minidx=j;
+                }
             }
+            swap(arr,i,minidx);
+
+
+            
         }
-        return mini;
-    }
+
+   }
+
+
+   public static void swap(int[] arr,int a, int b){
+        int temp=arr[a];
+        arr[a]=arr[b];
+        arr[b]=temp;
+   }
 }
